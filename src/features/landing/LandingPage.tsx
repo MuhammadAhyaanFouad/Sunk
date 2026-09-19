@@ -52,6 +52,7 @@ export function LandingPage() {
   const heroRef = useRef<HTMLDivElement>(null);
   const heroInView = useInView(heroRef, { once: true });
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-background">
@@ -278,10 +279,29 @@ export function LandingPage() {
               <Crown className="size-4 text-primary" /> Premium
             </h3>
             <p className="mt-1 text-[13px] text-ink-muted">For the deeply curious</p>
+            <div className="mt-4 flex rounded-xl border border-edge bg-surface-sunken p-1">
+              {(["monthly", "yearly"] as const).map((opt) => (
+                <button
+                  key={opt}
+                  type="button"
+                  onClick={() => setBilling(opt)}
+                  className={`flex-1 rounded-lg px-3 py-1.5 text-[12.5px] font-semibold transition-colors ${
+                    billing === opt ? "bg-surface-raised text-ink" : "text-ink-faint hover:text-ink-soft"
+                  }`}
+                >
+                  {opt === "monthly" ? "Monthly" : (
+                    <>Yearly <span className="text-primary ml-1 font-mono">-25%</span></>
+                  )}
+                </button>
+              ))}
+            </div>
             <p className="mt-4 font-mono text-[40px] font-semibold text-ink">
-              $4<span className="text-[16px] text-ink-faint">/mo</span>
+              {billing === "monthly" ? "$4" : "$36"}
+              <span className="text-[16px] text-ink-faint">{billing === "monthly" ? "/mo" : "/yr"}</span>
             </p>
-            <p className="text-[12px] text-ink-faint">billed securely</p>
+            <p className="text-[12px] text-ink-faint">
+              {billing === "monthly" ? "billed securely" : "billed yearly — about $3/mo"}
+            </p>
             <ul className="mt-6 space-y-2.5">
               {["Unlimited connected platforms", "Full Insights engine & Wrapped", "No-spend challenges & streaks", "All Roast levels, all the time", "Priority support & early features"].map((li) => (
                 <li key={li} className="flex items-center gap-2.5 text-[13.5px] text-ink-soft">
