@@ -151,7 +151,7 @@ export function Sidebar({
         </kbd>
       </button>
 
-      <nav className="flex-1 space-y-5 overflow-y-auto px-4 pb-6 pt-2 lg:px-0 lg:group-hover/side:px-3" aria-label="Primary">
+      <nav className="no-scrollbar flex-1 space-y-5 overflow-y-auto px-4 pb-6 pt-2 lg:space-y-3 lg:px-2 lg:group-hover/side:space-y-5 lg:group-hover/side:px-3" aria-label="Primary">
         {NAV_SECTIONS.map((section) => {
           const items = section.items.filter((item) => !(item.href === "/app/leaderboards" && !prefs.leaderboards));
           if (items.length === 0) return null;
@@ -215,7 +215,7 @@ export function Sidebar({
         </Link>
       </nav>
 
-      <div className="border-t border-white/[0.06] p-4">
+      <div className="border-t border-white/[0.06] p-4 lg:px-2 lg:py-3 lg:group-hover/side:p-4">
         {isDemo && (
           <div className="mb-3 flex items-center justify-between rounded-lg border border-dashed border-edge px-3 py-2 text-[11px] text-ink-faint lg:hidden lg:group-hover/side:flex">
             <span className="flex items-center gap-1.5">
@@ -225,7 +225,7 @@ export function Sidebar({
             <span>Seeded data</span>
           </div>
         )}
-        <Link href="/app/profile" onClick={onClose} title="Profile" className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-white/[0.04] lg:justify-center lg:px-0 lg:group-hover/side:justify-start lg:group-hover/side:px-2">
+        <Link href="/app/profile" onClick={onClose} title="Profile" className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-white/[0.04] lg:justify-center lg:gap-0 lg:px-0 lg:group-hover/side:justify-start lg:group-hover/side:gap-3 lg:group-hover/side:px-2">
           {loading || !profile ? (
             <Skeleton className="size-9 rounded-full" />
           ) : (
