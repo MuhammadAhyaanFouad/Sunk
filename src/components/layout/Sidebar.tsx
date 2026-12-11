@@ -81,11 +81,10 @@ function NavItem({
     <Link
       href={item.href}
       onClick={onNavigate}
-      title={item.label}
       aria-current={active ? "page" : undefined}
       style={active ? { borderColor: "#2A5A3B" } : undefined}
       className={cn(
-        "group relative flex items-center gap-2 rounded-[9px] border border-transparent px-3 py-2 text-[13.5px] font-medium transition-all duration-200 ease-out lg:justify-center lg:gap-0 lg:group-hover/side:justify-start lg:group-hover/side:gap-[11px]",
+        "group/item relative flex items-center gap-2 rounded-[9px] border border-transparent px-3 py-2 text-[13.5px] font-medium transition-all duration-200 ease-out lg:justify-center lg:gap-0 lg:px-2 lg:group-hover/side:justify-start lg:group-hover/side:gap-[11px] lg:group-hover/side:px-3",
         active ? "bg-primary-soft text-ink" : "text-ink-faint hover:bg-surface-raised hover:text-ink-soft",
       )}
     >
@@ -102,6 +101,10 @@ function NavItem({
           aria-hidden
         />
       )}
+      {/* Tooltip for collapsed state */}
+      <span className="pointer-events-none absolute left-full ml-2 hidden rounded-md border border-edge bg-[#181818] px-2 py-1 text-xs font-medium text-ink opacity-0 shadow-lg transition-opacity duration-150 group-hover/item:opacity-100 lg:group-hover/side:hidden lg:inline-block z-50 whitespace-nowrap">
+        {item.label}
+      </span>
     </Link>
   );
 }
