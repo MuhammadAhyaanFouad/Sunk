@@ -8,10 +8,12 @@ import { Topbar } from "@/components/layout/Topbar";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { useApp } from "@/context/app-context";
 import { useGlobalShortcuts } from "@/hooks/use-hotkeys";
+import { cn } from "@/lib/utils";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [sidebarPinned, setSidebarPinned] = useState(false);
   const { profile, loading, isDemo, prefs } = useApp();
   const router = useRouter();
 
@@ -25,6 +27,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [prefs.roast]);
 
   useGlobalShortcuts(openSearch, openRoast);
+
+  // Pinned sidebar: persist across reloads. When pinned, the main area
+  // shifts right (see wrapper below) instead of the rail overlaying it.
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("sunk:sidebar-pinned") === "1") setSidebarPinned(true);
+    } catch {
+      // storage unavailable — pin just won't persist
+    }
+  }, []);
+
+  const toggleSidebarPinned = useCallback(() => {
+    const next = !sidebarPinned;
+    setSidebarPinned(next);
+    try {
+      localStorage.setItem("sunk:sidebar-pinned", next ? "1" : "0");
+    } catch {
+      // storage unavailable — pin just won't persist
+    }
+  }, [sidebarPinned]);
 
   // Onboarding redirect: if a real profile exists but hasn't onboarded.
   useEffect(() => {
@@ -45,8 +67,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-background">
-      <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} onSearch={openSearch} />
-      <div className="lg:pl-[68px]">
+      <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} onSearch={openSearch} pinned={sidebarPinned} onTogglePin={toggleSidebarPinned} />
+      <div
+        className={cn(
+          "lg:transition-[padding] lg:duration-[220ms] lg:ease-[cubic-bezier(0.32,0.72,0,1)]",
+          sidebarPinned ? "lg:pl-[264px]" : "lg:pl-[68px]",
+        )}
+      >
         <Topbar onMenuOpen={() => setMenuOpen(true)} onSearchOpen={openSearch} />
         <main className="mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-6 sm:py-8">{children}</main>
       </div>

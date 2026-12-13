@@ -113,41 +113,28 @@ export function Sidebar({
   open,
   onClose,
   onSearch,
+  pinned,
+  onTogglePin,
 }: {
   open: boolean;
   onClose: () => void;
   onSearch?: () => void;
+  pinned: boolean;
+  onTogglePin: () => void;
 }) {
   const pathname = usePathname();
   const { profile, loading, isDemo, prefs } = useApp();
 
   // Desktop rail: expands on hover (after a short intent delay so it doesn't
   // flicker when the mouse just crosses it) or stays open when pinned.
-  const [pinned, setPinned] = useState(false);
+  // Pin state lives in AppShell so the main content can shift when pinned.
   const [hovered, setHovered] = useState(false);
   const intentTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const expanded = pinned || hovered;
 
-  useEffect(() => {
-    try {
-      if (localStorage.getItem("sunk:sidebar-pinned") === "1") setPinned(true);
-    } catch {
-      // storage unavailable — pin just won't persist
-    }
-    return () => {
-      if (intentTimer.current) clearTimeout(intentTimer.current);
-    };
+  useEffect(() => () => {
+    if (intentTimer.current) clearTimeout(intentTimer.current);
   }, []);
-
-  const togglePinned = () => {
-    const next = !pinned;
-    setPinned(next);
-    try {
-      localStorage.setItem("sunk:sidebar-pinned", next ? "1" : "0");
-    } catch {
-      // storage unavailable — pin just won't persist
-    }
-  };
 
   const handleEnter = () => {
     if (intentTimer.current) clearTimeout(intentTimer.current);
@@ -268,7 +255,7 @@ export function Sidebar({
         )}
         <button
           type="button"
-          onClick={togglePinned}
+          onClick={onTogglePin}
           aria-pressed={pinned}
           title={pinned ? "Unpin sidebar" : "Pin sidebar"}
           aria-label={pinned ? "Unpin sidebar" : "Pin sidebar"}
