@@ -88,7 +88,7 @@ function NavItem({
       aria-current={active ? "page" : undefined}
       style={active ? { borderColor: "#2A5A3B" } : undefined}
       className={cn(
-        "group relative flex items-center gap-[11px] rounded-[9px] border border-transparent px-3 py-2 text-[13.5px] font-medium transition-colors duration-[300ms] ease-[cubic-bezier(0.32,0.72,0,1)]",
+        "group relative flex items-center gap-[11px] rounded-[9px] border border-transparent px-3 py-2 text-[13.5px] font-medium transition-colors duration-[300ms] ease-[cubic-bezier(0.32,0.72,0,1)] cursor-pointer",
         active ? "bg-primary-soft text-ink" : "text-ink-faint hover:bg-surface-raised hover:text-ink-soft",
       )}
     >
@@ -168,7 +168,7 @@ export function Sidebar({
         }}
         title="Quick search"
         aria-label="Quick search"
-        className="mx-4 mt-4 mb-2 relative flex items-center gap-2 rounded-xl border border-edge bg-surface-raised px-3.5 py-2.5 text-[13px] font-medium text-ink-faint transition-colors hover:border-edge-strong hover:text-ink-soft lg:mx-3 lg:justify-center lg:group-data-[expanded=true]/side:justify-start"
+        className="mx-4 mt-4 mb-2 relative flex items-center gap-2 rounded-xl border border-edge bg-surface-raised px-3.5 py-2.5 text-[13px] font-medium text-ink-faint transition-colors hover:border-edge-strong hover:text-ink-soft lg:mx-3 lg:justify-center lg:group-data-[expanded=true]/side:justify-start cursor-pointer"
       >
         <Command className="size-3.5 shrink-0" aria-hidden />
         <span className="whitespace-nowrap opacity-100 transition-[opacity,transform] duration-[300ms] ease-[cubic-bezier(0.32,0.72,0,1)] lg:pointer-events-none lg:-translate-x-1 lg:opacity-0 lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:translate-x-0 lg:group-data-[expanded=true]/side:opacity-100">
@@ -206,7 +206,7 @@ export function Sidebar({
             title="Wrapped"
             style={pathname === "/app/wrapped" ? { borderColor: "#2A5A3B" } : undefined}
             className={cn(
-              "relative flex items-center gap-[11px] rounded-[9px] border border-transparent px-3 py-2 text-[13.5px] font-medium transition-colors duration-[300ms] ease-[cubic-bezier(0.32,0.72,0,1)]",
+              "relative flex items-center gap-[11px] rounded-[9px] border border-transparent px-3 py-2 text-[13.5px] font-medium transition-colors duration-[300ms] ease-[cubic-bezier(0.32,0.72,0,1)] cursor-pointer",
               pathname === "/app/wrapped" ? "bg-primary-soft text-ink" : "text-ink-faint hover:bg-white/[0.04] hover:text-ink-soft",
             )}
           >
@@ -234,7 +234,7 @@ export function Sidebar({
           title="Settings"
           style={pathname.startsWith("/app/settings") ? { borderColor: "#2A5A3B" } : undefined}
           className={cn(
-            "flex items-center gap-[11px] rounded-[9px] border border-transparent px-3 py-2 text-[13.5px] font-medium transition-colors duration-[300ms] ease-[cubic-bezier(0.32,0.72,0,1)]",
+            "flex items-center gap-[11px] rounded-[9px] border border-transparent px-3 py-2 text-[13.5px] font-medium transition-colors duration-[300ms] ease-[cubic-bezier(0.32,0.72,0,1)] cursor-pointer",
             pathname.startsWith("/app/settings") ? "bg-primary-soft text-ink" : "text-ink-faint hover:bg-white/[0.04] hover:text-ink-soft",
           )}
         >
@@ -263,7 +263,7 @@ export function Sidebar({
           aria-pressed={pinned}
           title={pinned ? "Unpin sidebar" : "Pin sidebar"}
           aria-label={pinned ? "Unpin sidebar" : "Pin sidebar"}
-          className="mb-1 hidden items-center gap-3 rounded-xl px-2 py-2 text-[13.5px] font-medium text-ink-faint transition-colors hover:bg-white/[0.04] hover:text-ink-soft lg:flex lg:w-full"
+          className="mb-1 hidden items-center gap-3 rounded-xl px-2 py-2 text-[13.5px] font-medium text-ink-faint transition-colors hover:bg-white/[0.04] hover:text-ink-soft lg:flex lg:w-full cursor-pointer"
         >
           {pinned ? (
             <PinOff className="size-4.5 shrink-0 text-primary" aria-hidden />
@@ -274,7 +274,7 @@ export function Sidebar({
             {pinned ? "Unpin sidebar" : "Pin sidebar"}
           </span>
         </button>
-        <Link href="/app/profile" onClick={onClose} title="Profile" className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-white/[0.04]">
+        <Link href="/app/profile" onClick={onClose} title="Profile" className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-white/[0.04] cursor-pointer">
           <span className="shrink-0 transition-transform duration-[300ms] ease-[cubic-bezier(0.32,0.72,0,1)] lg:-translate-x-2 lg:group-data-[expanded=true]/side:translate-x-0">
             {loading || !profile ? (
               <Skeleton className="size-9 rounded-full" />
