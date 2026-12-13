@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -21,6 +22,8 @@ import {
   Command,
   ChevronRight,
   Crown,
+  Pin,
+  PinOff,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
@@ -85,7 +88,7 @@ function NavItem({
       aria-current={active ? "page" : undefined}
       style={active ? { borderColor: "#2A5A3B" } : undefined}
       className={cn(
-        "relative flex items-center gap-[11px] rounded-[9px] border border-transparent px-3 py-2 text-[13.5px] font-medium transition-colors duration-200 ease-out",
+        "group relative flex items-center gap-[11px] rounded-[9px] border border-transparent px-3 py-2 text-[13.5px] font-medium transition-colors duration-200 ease-out",
         active ? "bg-primary-soft text-ink" : "text-ink-faint hover:bg-surface-raised hover:text-ink-soft",
       )}
     >
@@ -93,12 +96,12 @@ function NavItem({
         className={cn("size-4.5 shrink-0 transition-colors", active ? "text-primary" : "text-ink-faint group-hover:text-ink-soft")}
         aria-hidden
       />
-      <span className="whitespace-nowrap opacity-100 transition-[opacity,transform] duration-200 ease-out lg:pointer-events-none lg:-translate-x-1 lg:opacity-0 lg:group-hover/side:pointer-events-auto lg:group-hover/side:translate-x-0 lg:group-hover/side:opacity-100">
+      <span className="whitespace-nowrap opacity-100 transition-[opacity,transform] duration-200 ease-out lg:pointer-events-none lg:-translate-x-1 lg:opacity-0 lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:translate-x-0 lg:group-data-[expanded=true]/side:opacity-100">
         {item.label}
       </span>
       {active && (
         <span
-          className="ml-auto size-1.5 shrink-0 rounded-full bg-primary shadow-[0_0_8px_rgba(57,255,106,0.8)] lg:absolute lg:right-3 lg:top-1/2 lg:ml-0 lg:-translate-y-1/2 lg:opacity-0 lg:transition-opacity lg:duration-200 lg:ease-out lg:group-hover/side:opacity-100"
+          className="ml-auto size-1.5 shrink-0 rounded-full bg-primary shadow-[0_0_8px_rgba(57,255,106,0.8)] lg:absolute lg:right-3 lg:top-1/2 lg:ml-0 lg:-translate-y-1/2 lg:opacity-0 lg:transition-opacity lg:duration-200 lg:ease-out lg:group-data-[expanded=true]/side:opacity-100"
           aria-hidden
         />
       )}
@@ -117,6 +120,44 @@ export function Sidebar({
 }) {
   const pathname = usePathname();
   const { profile, loading, isDemo, prefs } = useApp();
+
+  // Desktop rail: expands on hover (after a short intent delay so it doesn't
+  // flicker when the mouse just crosses it) or stays open when pinned.
+  const [pinned, setPinned] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const intentTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const expanded = pinned || hovered;
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("sunk:sidebar-pinned") === "1") setPinned(true);
+    } catch {
+      // storage unavailable — pin just won't persist
+    }
+    return () => {
+      if (intentTimer.current) clearTimeout(intentTimer.current);
+    };
+  }, []);
+
+  const togglePinned = () => {
+    const next = !pinned;
+    setPinned(next);
+    try {
+      localStorage.setItem("sunk:sidebar-pinned", next ? "1" : "0");
+    } catch {
+      // storage unavailable — pin just won't persist
+    }
+  };
+
+  const handleEnter = () => {
+    if (intentTimer.current) clearTimeout(intentTimer.current);
+    intentTimer.current = setTimeout(() => setHovered(true), 150);
+  };
+
+  const handleLeave = () => {
+    if (intentTimer.current) clearTimeout(intentTimer.current);
+    setHovered(false);
+  };
 
   const body = (
     <div className="flex h-full flex-col">
@@ -140,13 +181,13 @@ export function Sidebar({
         }}
         title="Quick search"
         aria-label="Quick search"
-        className="mx-4 mt-4 mb-2 relative flex items-center gap-2 rounded-xl border border-edge bg-surface-raised px-3.5 py-2.5 text-[13px] font-medium text-ink-faint transition-colors hover:border-edge-strong hover:text-ink-soft lg:mx-3 lg:justify-center lg:group-hover/side:justify-start"
+        className="mx-4 mt-4 mb-2 relative flex items-center gap-2 rounded-xl border border-edge bg-surface-raised px-3.5 py-2.5 text-[13px] font-medium text-ink-faint transition-colors hover:border-edge-strong hover:text-ink-soft lg:mx-3 lg:justify-center lg:group-data-[expanded=true]/side:justify-start"
       >
         <Command className="size-3.5 shrink-0" aria-hidden />
-        <span className="whitespace-nowrap opacity-100 transition-[opacity,transform] duration-200 ease-out lg:pointer-events-none lg:-translate-x-1 lg:opacity-0 lg:group-hover/side:pointer-events-auto lg:group-hover/side:translate-x-0 lg:group-hover/side:opacity-100">
+        <span className="whitespace-nowrap opacity-100 transition-[opacity,transform] duration-200 ease-out lg:pointer-events-none lg:-translate-x-1 lg:opacity-0 lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:translate-x-0 lg:group-data-[expanded=true]/side:opacity-100">
           Quick search
         </span>
-        <kbd className="ml-auto shrink-0 rounded-md border border-edge bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-ink-faint lg:absolute lg:right-3 lg:top-1/2 lg:ml-0 lg:-translate-y-1/2 lg:opacity-0 lg:transition-opacity lg:duration-200 lg:ease-out lg:group-hover/side:opacity-100">
+        <kbd className="ml-auto shrink-0 rounded-md border border-edge bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-ink-faint lg:absolute lg:right-3 lg:top-1/2 lg:ml-0 lg:-translate-y-1/2 lg:opacity-0 lg:transition-opacity lg:duration-200 lg:ease-out lg:group-data-[expanded=true]/side:opacity-100">
           <SearchKeycap />
         </kbd>
       </button>
@@ -157,7 +198,7 @@ export function Sidebar({
           if (items.length === 0) return null;
           return (
             <div key={section.label}>
-              <p className="mb-1.5 px-3 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink-faint/70 lg:mb-0 lg:max-h-0 lg:overflow-hidden lg:opacity-0 lg:transition-[max-height,opacity,margin] lg:duration-200 lg:ease-out lg:group-hover/side:mb-1.5 lg:group-hover/side:max-h-4 lg:group-hover/side:opacity-100">
+              <p className="mb-1.5 px-3 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink-faint/70 lg:mb-0 lg:max-h-0 lg:overflow-hidden lg:opacity-0 lg:transition-[max-height,opacity,margin] lg:duration-200 lg:ease-out lg:group-data-[expanded=true]/side:mb-1.5 lg:group-data-[expanded=true]/side:max-h-4 lg:group-data-[expanded=true]/side:opacity-100">
                 {section.label}
               </p>
               <div className="space-y-0.5">
@@ -189,10 +230,10 @@ export function Sidebar({
                 aria-hidden
               />
             </span>
-            <span className="whitespace-nowrap opacity-100 transition-[opacity,transform] duration-200 ease-out lg:pointer-events-none lg:-translate-x-1 lg:opacity-0 lg:group-hover/side:pointer-events-auto lg:group-hover/side:translate-x-0 lg:group-hover/side:opacity-100">
+            <span className="whitespace-nowrap opacity-100 transition-[opacity,transform] duration-200 ease-out lg:pointer-events-none lg:-translate-x-1 lg:opacity-0 lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:translate-x-0 lg:group-data-[expanded=true]/side:opacity-100">
               Wrapped
             </span>
-            <span className="ml-auto shrink-0 rounded-full bg-violet/15 px-2 py-0.5 text-[10px] font-semibold text-violet lg:absolute lg:right-3 lg:top-1/2 lg:ml-0 lg:-translate-y-1/2 lg:opacity-0 lg:transition-opacity lg:duration-200 lg:ease-out lg:group-hover/side:opacity-100">
+            <span className="ml-auto shrink-0 rounded-full bg-violet/15 px-2 py-0.5 text-[10px] font-semibold text-violet lg:absolute lg:right-3 lg:top-1/2 lg:ml-0 lg:-translate-y-1/2 lg:opacity-0 lg:transition-opacity lg:duration-200 lg:ease-out lg:group-data-[expanded=true]/side:opacity-100">
               2025
             </span>
           </Link>
@@ -209,7 +250,7 @@ export function Sidebar({
           )}
         >
           <Settings className={cn("size-4.5 shrink-0", pathname.startsWith("/app/settings") ? "text-primary" : "text-ink-faint")} aria-hidden />
-          <span className="whitespace-nowrap opacity-100 transition-[opacity,transform] duration-200 ease-out lg:pointer-events-none lg:-translate-x-1 lg:opacity-0 lg:group-hover/side:pointer-events-auto lg:group-hover/side:translate-x-0 lg:group-hover/side:opacity-100">
+          <span className="whitespace-nowrap opacity-100 transition-[opacity,transform] duration-200 ease-out lg:pointer-events-none lg:-translate-x-1 lg:opacity-0 lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:translate-x-0 lg:group-data-[expanded=true]/side:opacity-100">
             Settings
           </span>
         </Link>
@@ -217,7 +258,7 @@ export function Sidebar({
 
       <div className="border-t border-white/[0.06] p-4">
         {isDemo && (
-          <div className="mb-3 flex items-center justify-between rounded-lg border border-dashed border-edge px-3 py-2 text-[11px] text-ink-faint lg:hidden lg:group-hover/side:flex">
+          <div className="mb-3 flex items-center justify-between rounded-lg border border-dashed border-edge px-3 py-2 text-[11px] text-ink-faint lg:hidden lg:group-data-[expanded=true]/side:flex">
             <span className="flex items-center gap-1.5">
               <span className="size-1.5 rounded-full bg-warning animate-pulse" aria-hidden />
               Demo mode
@@ -225,15 +266,32 @@ export function Sidebar({
             <span>Seeded data</span>
           </div>
         )}
+        <button
+          type="button"
+          onClick={togglePinned}
+          aria-pressed={pinned}
+          title={pinned ? "Unpin sidebar" : "Pin sidebar"}
+          aria-label={pinned ? "Unpin sidebar" : "Pin sidebar"}
+          className="mb-1 hidden items-center gap-3 rounded-xl px-2 py-2 text-[13.5px] font-medium text-ink-faint transition-colors hover:bg-white/[0.04] hover:text-ink-soft lg:flex lg:w-full"
+        >
+          {pinned ? (
+            <PinOff className="size-4.5 shrink-0 text-primary" aria-hidden />
+          ) : (
+            <Pin className="size-4.5 shrink-0" aria-hidden />
+          )}
+          <span className="whitespace-nowrap transition-[opacity,transform] duration-200 ease-out lg:pointer-events-none lg:-translate-x-1 lg:opacity-0 lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:translate-x-0 lg:group-data-[expanded=true]/side:opacity-100">
+            {pinned ? "Unpin sidebar" : "Pin sidebar"}
+          </span>
+        </button>
         <Link href="/app/profile" onClick={onClose} title="Profile" className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-white/[0.04]">
-          <span className="shrink-0 transition-transform duration-200 ease-out lg:-translate-x-2 lg:group-hover/side:translate-x-0">
+          <span className="shrink-0 transition-transform duration-200 ease-out lg:-translate-x-2 lg:group-data-[expanded=true]/side:translate-x-0">
             {loading || !profile ? (
               <Skeleton className="size-9 rounded-full" />
             ) : (
               <Avatar src={profile.avatarUrl} name={profile.displayName} size="md" />
             )}
           </span>
-          <div className="min-w-0 flex-1 lg:hidden lg:group-hover/side:block">
+          <div className="min-w-0 flex-1 lg:hidden lg:group-data-[expanded=true]/side:block">
             <p className="truncate text-[13px] font-semibold text-ink">{profile?.displayName ?? "…"}</p>
             <p className="flex items-center gap-1 text-[11px] text-ink-faint">
               Lv {profile?.level ?? "…"}
@@ -242,13 +300,13 @@ export function Sidebar({
             </p>
           </div>
           {profile?.plan === "premium" ? (
-            <Crown className="size-4 text-warning lg:hidden lg:group-hover/side:block" aria-label="Premium" />
+            <Crown className="size-4 text-warning lg:hidden lg:group-data-[expanded=true]/side:block" aria-label="Premium" />
           ) : (
-            <ChevronRight className="size-4 text-ink-faint lg:hidden lg:group-hover/side:block" aria-hidden />
+            <ChevronRight className="size-4 text-ink-faint lg:hidden lg:group-data-[expanded=true]/side:block" aria-hidden />
           )}
         </Link>
         {profile && (
-          <div className="mt-1 px-2 lg:hidden lg:group-hover/side:block">
+          <div className="mt-1 px-2 lg:hidden lg:group-data-[expanded=true]/side:block">
             <Progress value={profile.xp % profile.xpToNextLevel} max={profile.xpToNextLevel} className="h-1" />
             <p className="mt-1 text-[10px] text-ink-faint tabular">
               {profile.xpToNextLevel - (profile.xp % profile.xpToNextLevel)} XP to level {profile.level + 1}
@@ -261,7 +319,15 @@ export function Sidebar({
 
   return (
     <>
-      <aside className="fixed bottom-0 left-0 top-16 z-30 hidden w-[68px] overflow-hidden border-r border-white/[0.06] bg-sidebar transition-[width] duration-[220ms] ease-[cubic-bezier(0.32,0.72,0,1)] will-change-[width] group/side lg:block lg:hover:w-[264px]">
+      <aside
+        data-expanded={expanded}
+        onMouseEnter={handleEnter}
+        onMouseLeave={handleLeave}
+        className={cn(
+          "fixed bottom-0 left-0 top-16 z-30 hidden w-[68px] overflow-hidden border-r border-white/[0.06] bg-sidebar transition-[width] duration-[220ms] ease-[cubic-bezier(0.32,0.72,0,1)] will-change-[width] group/side lg:block",
+          expanded && "lg:w-[264px]",
+        )}
+      >
         {body}
       </aside>
 
