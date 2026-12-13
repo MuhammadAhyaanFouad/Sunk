@@ -161,6 +161,7 @@ export function Sidebar({
         </button>
       </div>
 
+      {/* Icon stays anchored left like the nav items: with mx-[13px] + px-3.5 it lands dead-center in the 68px rail, and never gets shoved out by the (faded-out but still in-flow) label when collapsing. */}
       <button
         onClick={() => {
           onClose();
@@ -168,7 +169,7 @@ export function Sidebar({
         }}
         title="Quick search"
         aria-label="Quick search"
-        className="mx-4 mt-4 mb-2 relative flex items-center gap-2 rounded-xl border border-edge bg-surface-raised px-3.5 py-2.5 text-[13px] font-medium text-ink-faint transition-colors hover:border-edge-strong hover:text-ink-soft lg:mx-3 lg:justify-center lg:group-data-[expanded=true]/side:justify-start cursor-pointer"
+        className="mx-4 mt-4 mb-2 relative flex items-center gap-2 rounded-xl border border-edge bg-surface-raised px-3.5 py-2.5 text-[13px] font-medium text-ink-faint transition-colors hover:border-edge-strong hover:text-ink-soft lg:mx-[13px] cursor-pointer"
       >
         <Command className="size-3.5 shrink-0" aria-hidden />
         <span className="whitespace-nowrap opacity-100 transition-[opacity,transform] duration-[300ms] ease-[cubic-bezier(0.32,0.72,0,1)] lg:pointer-events-none lg:-translate-x-1 lg:opacity-0 lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:translate-x-0 lg:group-data-[expanded=true]/side:opacity-100">
@@ -179,7 +180,7 @@ export function Sidebar({
         </kbd>
       </button>
 
-      <nav className="no-scrollbar flex-1 space-y-4 overflow-y-auto px-4 pb-6 pt-2 lg:px-3" aria-label="Primary">
+      <nav className="no-scrollbar flex-1 space-y-4 overflow-y-auto px-4 pb-6 pt-2 lg:px-3 lg:pb-2 [mask-image:linear-gradient(to_bottom,black_calc(100%_-_28px),transparent)]" aria-label="Primary">
         {NAV_SECTIONS.map((section) => {
           const items = section.items.filter((item) => !(item.href === "/app/leaderboards" && !prefs.leaderboards));
           if (items.length === 0) return null;
