@@ -258,7 +258,7 @@ export function Sidebar({
 
       <div className="border-t border-white/[0.06] p-4">
         {isDemo && (
-          <div className="mb-3 flex items-center justify-between rounded-lg border border-dashed border-edge px-3 py-2 text-[11px] text-ink-faint lg:hidden lg:group-data-[expanded=true]/side:flex">
+          <div className="mb-3 flex items-center justify-between rounded-lg border border-dashed border-edge px-3 py-2 text-[11px] text-ink-faint lg:mb-0 lg:max-h-0 lg:overflow-hidden lg:opacity-0 lg:pointer-events-none lg:transition-[max-height,opacity,margin] lg:duration-200 lg:ease-out lg:group-data-[expanded=true]/side:mb-3 lg:group-data-[expanded=true]/side:max-h-16 lg:group-data-[expanded=true]/side:opacity-100 lg:group-data-[expanded=true]/side:pointer-events-auto">
             <span className="flex items-center gap-1.5">
               <span className="size-1.5 rounded-full bg-warning animate-pulse" aria-hidden />
               Demo mode
@@ -291,7 +291,7 @@ export function Sidebar({
               <Avatar src={profile.avatarUrl} name={profile.displayName} size="md" />
             )}
           </span>
-          <div className="min-w-0 flex-1 lg:hidden lg:group-data-[expanded=true]/side:block">
+          <div className="min-w-0 flex-1 lg:opacity-0 lg:transition-opacity lg:duration-200 lg:group-data-[expanded=true]/side:opacity-100">
             <p className="truncate text-[13px] font-semibold text-ink">{profile?.displayName ?? "…"}</p>
             <p className="flex items-center gap-1 text-[11px] text-ink-faint">
               Lv {profile?.level ?? "…"}
@@ -300,13 +300,13 @@ export function Sidebar({
             </p>
           </div>
           {profile?.plan === "premium" ? (
-            <Crown className="size-4 text-warning lg:hidden lg:group-data-[expanded=true]/side:block" aria-label="Premium" />
+            <Crown className="size-4 text-warning lg:opacity-0 lg:transition-opacity lg:duration-200 lg:group-data-[expanded=true]/side:opacity-100" aria-label="Premium" />
           ) : (
-            <ChevronRight className="size-4 text-ink-faint lg:hidden lg:group-data-[expanded=true]/side:block" aria-hidden />
+            <ChevronRight className="size-4 text-ink-faint lg:opacity-0 lg:transition-opacity lg:duration-200 lg:group-data-[expanded=true]/side:opacity-100" aria-hidden />
           )}
         </Link>
         {profile && (
-          <div className="mt-1 px-2 lg:hidden lg:group-data-[expanded=true]/side:block">
+          <div className="mt-1 px-2 lg:mt-0 lg:max-h-0 lg:overflow-hidden lg:opacity-0 lg:pointer-events-none lg:transition-[max-height,opacity,margin] lg:duration-200 lg:ease-out lg:group-data-[expanded=true]/side:mt-1 lg:group-data-[expanded=true]/side:max-h-16 lg:group-data-[expanded=true]/side:opacity-100 lg:group-data-[expanded=true]/side:pointer-events-auto">
             <Progress value={profile.xp % profile.xpToNextLevel} max={profile.xpToNextLevel} className="h-1" />
             <p className="mt-1 text-[10px] text-ink-faint tabular">
               {profile.xpToNextLevel - (profile.xp % profile.xpToNextLevel)} XP to level {profile.level + 1}
