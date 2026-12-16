@@ -274,12 +274,18 @@ export function Sidebar({
           ) : (
             <Pin className="size-4.5 shrink-0" aria-hidden />
           )}
-          <span className="whitespace-nowrap opacity-100 transition-[opacity,transform] duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:pointer-events-none lg:-translate-x-1 lg:opacity-0 lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:translate-x-0 lg:group-data-[expanded=true]/side:opacity-100">
+          <span className="whitespace-nowrap opacity-100 transition-opacity duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:pointer-events-none lg:opacity-0 lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:opacity-100">
             {pinned ? "Unpin sidebar" : "Pin sidebar"}
           </span>
         </button>
         <Link href="/app/profile" onClick={onClose} title="Profile" className="flex items-center justify-start gap-3 rounded-xl p-2 transition-colors hover:bg-white/[0.04] cursor-pointer">
-          <span className="shrink-0 transition-transform duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:-translate-x-2 lg:group-data-[expanded=true]/side:translate-x-0">
+          <span className="shrink-0">
+            {loading || !profile ? (
+              <Skeleton className="size-9 rounded-full" />
+            ) : (
+              <Avatar src={profile.avatarUrl} name={profile.displayName} size="md" />
+            )}
+          </span>
             {loading || !profile ? (
               <Skeleton className="size-9 rounded-full" />
             ) : (
