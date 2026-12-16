@@ -70,7 +70,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} onSearch={openSearch} pinned={sidebarPinned} onTogglePin={toggleSidebarPinned} />
       <div
         className={cn(
-          "lg:transition-[padding] lg:duration-[200ms] lg:ease-[cubic-bezier(0.32,0.72,0,1)]",
+          "lg:transition-[padding] lg:duration-[250ms] lg:ease-[cubic-bezier(0.25,0.46,0.45,0.94)]",
           sidebarPinned ? "lg:pl-[264px]" : "lg:pl-[68px]",
         )}
       >
