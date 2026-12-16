@@ -267,7 +267,7 @@ export function Sidebar({
           aria-pressed={pinned}
           title={pinned ? "Unpin sidebar" : "Pin sidebar"}
           aria-label={pinned ? "Unpin sidebar" : "Pin sidebar"}
-          className="flex items-center justify-center gap-3 rounded-xl px-2 py-2 text-[13.5px] font-medium text-ink-faint transition-colors hover:bg-white/[0.04] hover:text-ink-soft cursor-pointer lg:justify-start"
+          className="flex items-center justify-start gap-3 rounded-xl px-2 py-2 text-[13.5px] font-medium text-ink-faint transition-colors hover:bg-white/[0.04] hover:text-ink-soft cursor-pointer"
         >
           {pinned ? (
             <PinOff className="size-4.5 shrink-0 text-primary" aria-hidden />
@@ -278,7 +278,7 @@ export function Sidebar({
             {pinned ? "Unpin sidebar" : "Pin sidebar"}
           </span>
         </button>
-        <Link href="/app/profile" onClick={onClose} title="Profile" className="flex items-center justify-center gap-3 rounded-xl p-2 transition-colors hover:bg-white/[0.04] cursor-pointer lg:justify-start">
+        <Link href="/app/profile" onClick={onClose} title="Profile" className="flex items-center justify-start gap-3 rounded-xl p-2 transition-colors hover:bg-white/[0.04] cursor-pointer">
           <span className="shrink-0 transition-transform duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:-translate-x-2 lg:group-data-[expanded=true]/side:translate-x-0">
             {loading || !profile ? (
               <Skeleton className="size-9 rounded-full" />
