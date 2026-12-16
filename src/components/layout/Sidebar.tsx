@@ -249,7 +249,7 @@ export function Sidebar({
       </nav>
 
       {/* Fixed footer at bottom of sidebar (always visible) */}
-      <div className="border-t border-white/[0.06] p-4 flex flex-col gap-2 lg:px-2">
+      <div className="border-t border-white/[0.06] p-4 flex flex-col gap-2 lg:px-2 translate-z-0">
         {isDemo && (
           <div className="grid transition-[grid-template-rows] duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] [grid-template-rows:1fr] lg:pointer-events-none lg:[grid-template-rows:0fr] lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:[grid-template-rows:1fr]">
             <div className="flex min-h-0 items-center justify-between overflow-hidden rounded-lg border border-dashed border-edge px-3 py-2 text-[11px] text-ink-faint lg:opacity-0 lg:transition-opacity lg:duration-[250ms] lg:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100">
@@ -267,7 +267,7 @@ export function Sidebar({
           aria-pressed={pinned}
           title={pinned ? "Unpin sidebar" : "Pin sidebar"}
           aria-label={pinned ? "Unpin sidebar" : "Pin sidebar"}
-          className="flex items-center justify-start gap-3 rounded-xl px-2 py-2 text-[13.5px] font-medium text-ink-faint transition-colors hover:bg-white/[0.04] hover:text-ink-soft cursor-pointer"
+          className="flex items-center justify-start gap-3 rounded-xl px-2 py-2 text-[13.5px] font-medium text-ink-faint transition-colors hover:bg-white/[0.04] hover:text-ink-soft cursor-pointer backface-hidden"
         >
           {pinned ? (
             <PinOff className="size-4.5 shrink-0 text-primary" aria-hidden />
@@ -278,7 +278,7 @@ export function Sidebar({
             {pinned ? "Unpin sidebar" : "Pin sidebar"}
           </span>
         </button>
-        <Link href="/app/profile" onClick={onClose} title="Profile" className="flex items-center justify-start gap-3 rounded-xl p-2 transition-colors hover:bg-white/[0.04] cursor-pointer">
+        <Link href="/app/profile" onClick={onClose} title="Profile" className="flex items-center justify-start gap-3 rounded-xl p-2 transition-colors hover:bg-white/[0.04] cursor-pointer backface-hidden">
           <span className="shrink-0">
             {loading || !profile ? (
               <Skeleton className="size-9 rounded-full" />
