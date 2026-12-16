@@ -101,7 +101,7 @@ function NavItem({
       </span>
       {active && (
         <span
-          className="ml-auto size-1.5 shrink-0 rounded-full bg-primary shadow-[0_0_8px_rgba(57,255,106,0.8)] lg:absolute lg:right-3 lg:top-1/2 lg:ml-0 lg:-translate-y-1/2 lg:opacity-0 lg:transition-opacity lg:duration-[200ms] lg:ease-[cubic-bezier(0.32,0.72,0,1)] lg:group-data-[expanded=true]/side:opacity-100"
+          className="ml-auto size-1.5 shrink-0 rounded-full bg-primary shadow-[0_0_8px_rgba(57,255,106,0.8)] lg:absolute lg:right-3 lg:top-1/2 lg:ml-0 lg:-translate-y-1/2 lg:opacity-0 lg:transition-opacity lg:duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100"
           aria-hidden
         />
       )}
@@ -175,7 +175,7 @@ export function Sidebar({
         <span className="whitespace-nowrap opacity-100 transition-[opacity,transform] duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:pointer-events-none lg:-translate-x-1 lg:opacity-0 lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:translate-x-0 lg:group-data-[expanded=true]/side:opacity-100">
           Quick search
         </span>
-        <kbd className="ml-auto shrink-0 rounded-md border border-edge bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-ink-faint lg:absolute lg:right-3 lg:top-1/2 lg:ml-0 lg:-translate-y-1/2 lg:opacity-0 lg:transition-opacity lg:duration-[200ms] lg:ease-[cubic-bezier(0.32,0.72,0,1)] lg:group-data-[expanded=true]/side:opacity-100">
+        <kbd className="ml-auto shrink-0 rounded-md border border-edge bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-ink-faint lg:absolute lg:right-3 lg:top-1/2 lg:ml-0 lg:-translate-y-1/2 lg:opacity-0 lg:transition-opacity lg:duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100">
           <SearchKeycap />
         </kbd>
       </button>
@@ -188,7 +188,7 @@ export function Sidebar({
           return (
             <div key={section.label}>
               <div className="grid transition-[grid-template-rows] duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] [grid-template-rows:1fr] lg:[grid-template-rows:0fr] lg:group-data-[expanded=true]/side:[grid-template-rows:1fr]">
-                <p className="min-h-0 overflow-hidden px-3 pb-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink-faint/70 lg:opacity-0 lg:transition-opacity lg:duration-[200ms] lg:ease-[cubic-bezier(0.32,0.72,0,1)] lg:group-data-[expanded=true]/side:opacity-100">
+                <p className="min-h-0 overflow-hidden px-3 pb-1.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink-faint/70 lg:opacity-0 lg:transition-opacity lg:duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100">
                   {section.label}
                 </p>
               </div>
@@ -224,7 +224,7 @@ export function Sidebar({
             <span className="whitespace-nowrap opacity-100 transition-[opacity,transform] duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:pointer-events-none lg:-translate-x-1 lg:opacity-0 lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:translate-x-0 lg:group-data-[expanded=true]/side:opacity-100">
               Wrapped
             </span>
-            <span className="ml-auto shrink-0 rounded-full bg-violet/15 px-2 py-0.5 text-[10px] font-semibold text-violet lg:absolute lg:right-3 lg:top-1/2 lg:ml-0 lg:-translate-y-1/2 lg:opacity-0 lg:transition-opacity lg:duration-[200ms] lg:ease-[cubic-bezier(0.32,0.72,0,1)] lg:group-data-[expanded=true]/side:opacity-100">
+            <span className="ml-auto shrink-0 rounded-full bg-violet/15 px-2 py-0.5 text-[10px] font-semibold text-violet lg:absolute lg:right-3 lg:top-1/2 lg:ml-0 lg:-translate-y-1/2 lg:opacity-0 lg:transition-opacity lg:duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100">
               2025
             </span>
           </Link>
@@ -246,71 +246,71 @@ export function Sidebar({
           </span>
         </Link>
         </div>
+      </nav>
 
-        {/* Footer items (pin + profile) now participate in flex distribution */}
-        <div className="border-t border-white/[0.06] pt-4 flex flex-col gap-2">
-          {isDemo && (
-            <div className="grid transition-[grid-template-rows] duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] [grid-template-rows:1fr] lg:pointer-events-none lg:[grid-template-rows:0fr] lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:[grid-template-rows:1fr]">
-              <div className="flex min-h-0 items-center justify-between overflow-hidden rounded-lg border border-dashed border-edge px-3 py-2 text-[11px] text-ink-faint lg:opacity-0 lg:transition-opacity lg:duration-[250ms] lg:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100">
-                <span className="flex items-center gap-1.5">
-                  <span className="size-1.5 rounded-full bg-warning animate-pulse" aria-hidden />
-                  Demo mode
-                </span>
-                <span>Seeded data</span>
-              </div>
+      {/* Fixed footer at bottom of sidebar (always visible) */}
+      <div className="border-t border-white/[0.06] p-4 flex flex-col gap-2 lg:px-2">
+        {isDemo && (
+          <div className="grid transition-[grid-template-rows] duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] [grid-template-rows:1fr] lg:pointer-events-none lg:[grid-template-rows:0fr] lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:[grid-template-rows:1fr]">
+            <div className="flex min-h-0 items-center justify-between overflow-hidden rounded-lg border border-dashed border-edge px-3 py-2 text-[11px] text-ink-faint lg:opacity-0 lg:transition-opacity lg:duration-[250ms] lg:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100">
+              <span className="flex items-center gap-1.5">
+                <span className="size-1.5 rounded-full bg-warning animate-pulse" aria-hidden />
+                Demo mode
+              </span>
+              <span>Seeded data</span>
             </div>
+          </div>
+        )}
+        <button
+          type="button"
+          onClick={onTogglePin}
+          aria-pressed={pinned}
+          title={pinned ? "Unpin sidebar" : "Pin sidebar"}
+          aria-label={pinned ? "Unpin sidebar" : "Pin sidebar"}
+          className="flex items-center gap-3 rounded-xl px-2 py-2 text-[13.5px] font-medium text-ink-faint transition-colors hover:bg-white/[0.04] hover:text-ink-soft cursor-pointer"
+        >
+          {pinned ? (
+            <PinOff className="size-4.5 shrink-0 text-primary" aria-hidden />
+          ) : (
+            <Pin className="size-4.5 shrink-0" aria-hidden />
           )}
-          <button
-            type="button"
-            onClick={onTogglePin}
-            aria-pressed={pinned}
-            title={pinned ? "Unpin sidebar" : "Pin sidebar"}
-            aria-label={pinned ? "Unpin sidebar" : "Pin sidebar"}
-            className="flex items-center gap-3 rounded-xl px-2 py-2 text-[13.5px] font-medium text-ink-faint transition-colors hover:bg-white/[0.04] hover:text-ink-soft cursor-pointer"
-          >
-            {pinned ? (
-              <PinOff className="size-4.5 shrink-0 text-primary" aria-hidden />
+          <span className="whitespace-nowrap opacity-100 transition-[opacity,transform] duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:pointer-events-none lg:-translate-x-1 lg:opacity-0 lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:translate-x-0 lg:group-data-[expanded=true]/side:opacity-100">
+            {pinned ? "Unpin sidebar" : "Pin sidebar"}
+          </span>
+        </button>
+        <Link href="/app/profile" onClick={onClose} title="Profile" className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-white/[0.04] cursor-pointer">
+          <span className="shrink-0 transition-transform duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:-translate-x-2 lg:group-data-[expanded=true]/side:translate-x-0">
+            {loading || !profile ? (
+              <Skeleton className="size-9 rounded-full" />
             ) : (
-              <Pin className="size-4.5 shrink-0" aria-hidden />
+              <Avatar src={profile.avatarUrl} name={profile.displayName} size="md" />
             )}
-            <span className="whitespace-nowrap opacity-100 transition-[opacity,transform] duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:pointer-events-none lg:-translate-x-1 lg:opacity-0 lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:translate-x-0 lg:group-data-[expanded=true]/side:opacity-100">
-              {pinned ? "Unpin sidebar" : "Pin sidebar"}
-            </span>
-          </button>
-          <Link href="/app/profile" onClick={onClose} title="Profile" className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-white/[0.04] cursor-pointer">
-            <span className="shrink-0 transition-transform duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:-translate-x-2 lg:group-data-[expanded=true]/side:translate-x-0">
-              {loading || !profile ? (
-                <Skeleton className="size-9 rounded-full" />
-              ) : (
-                <Avatar src={profile.avatarUrl} name={profile.displayName} size="md" />
-              )}
-            </span>
-            <div className="min-w-0 flex-1 lg:opacity-0 lg:transition-opacity lg:duration-[250ms] lg:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100">
-              <p className="truncate text-[13px] font-semibold text-ink">{profile?.displayName ?? "…"}</p>
-              <p className="flex items-center gap-1 text-[11px] text-ink-faint">
-                Lv {profile?.level ?? "…"}
-                <span aria-hidden>·</span>
-                {profile?.xp?.toLocaleString() ?? ""} XP
+          </span>
+          <div className="min-w-0 flex-1 lg:opacity-0 lg:transition-opacity lg:duration-[250ms] lg:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100">
+            <p className="truncate text-[13px] font-semibold text-ink">{profile?.displayName ?? "…"}</p>
+            <p className="flex items-center gap-1 text-[11px] text-ink-faint">
+              Lv {profile?.level ?? "…"}
+              <span aria-hidden>·</span>
+              {profile?.xp?.toLocaleString() ?? ""} XP
+            </p>
+          </div>
+          {profile?.plan === "premium" ? (
+            <Crown className="size-4 text-warning lg:opacity-0 lg:transition-opacity lg:duration-[250ms] lg:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100" aria-label="Premium" />
+          ) : (
+            <ChevronRight className="size-4 text-ink-faint lg:opacity-0 lg:transition-opacity lg:duration-[250ms] lg:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100" aria-hidden />
+          )}
+        </Link>
+        {profile && (
+          <div className="grid transition-[grid-template-rows] duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] [grid-template-rows:1fr] lg:pointer-events-none lg:[grid-template-rows:0fr] lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:[grid-template-rows:1fr]">
+            <div className="mt-1 min-h-0 overflow-hidden px-2 lg:opacity-0 lg:transition-opacity lg:duration-[250ms] lg:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100">
+              <Progress value={profile.xp % profile.xpToNextLevel} max={profile.xpToNextLevel} className="h-1" />
+              <p className="mt-1 text-[10px] text-ink-faint tabular">
+                {profile.xpToNextLevel - (profile.xp % profile.xpToNextLevel)} XP to level {profile.level + 1}
               </p>
             </div>
-            {profile?.plan === "premium" ? (
-              <Crown className="size-4 text-warning lg:opacity-0 lg:transition-opacity lg:duration-[250ms] lg:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100" aria-label="Premium" />
-            ) : (
-              <ChevronRight className="size-4 text-ink-faint lg:opacity-0 lg:transition-opacity lg:duration-[250ms] lg:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100" aria-hidden />
-            )}
-          </Link>
-          {profile && (
-            <div className="grid transition-[grid-template-rows] duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] [grid-template-rows:1fr] lg:pointer-events-none lg:[grid-template-rows:0fr] lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:[grid-template-rows:1fr]">
-              <div className="mt-1 min-h-0 overflow-hidden px-2 lg:opacity-0 lg:transition-opacity lg:duration-[250ms] lg:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100">
-                <Progress value={profile.xp % profile.xpToNextLevel} max={profile.xpToNextLevel} className="h-1" />
-                <p className="mt-1 text-[10px] text-ink-faint tabular">
-                  {profile.xpToNextLevel - (profile.xp % profile.xpToNextLevel)} XP to level {profile.level + 1}
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
-      </nav>
+          </div>
+        )}
+      </div>
     </div>
   );
 
