@@ -275,7 +275,7 @@ export function Sidebar({
             ) : (
               <Pin className="size-4.5 shrink-0" aria-hidden />
             )}
-            <span className="whitespace-nowrap opacity-100 transition-opacity duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:pointer-events-none lg:opacity-0 lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:opacity-100 ml-2">
+            <span className="whitespace-nowrap transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:w-0 lg:overflow-hidden lg:opacity-0 lg:group-data-[expanded=true]/side:w-auto lg:group-data-[expanded=true]/side:opacity-100 ml-2">
               {pinned ? "Unpin sidebar" : "Pin sidebar"}
             </span>
           </button>
@@ -287,7 +287,7 @@ export function Sidebar({
                 <Avatar src={profile.avatarUrl} name={profile.displayName} size="md" />
               )}
             </span>
-            <div className="min-w-0 flex-1 lg:opacity-0 lg:transition-opacity lg:duration-[250ms] lg:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100">
+            <div className="transition-all duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:w-0 lg:overflow-hidden lg:opacity-0 lg:group-data-[expanded=true]/side:w-auto lg:group-data-[expanded=true]/side:opacity-100">
               <p className="truncate text-[13px] font-semibold text-ink">{profile?.displayName ?? "…"}</p>
               <p className="flex items-center gap-1 text-[11px] text-ink-faint">
                 Lv {profile?.level ?? "…"}
