@@ -249,9 +249,9 @@ export function Sidebar({
       </nav>
 
       {/* Fixed footer at bottom of sidebar (always visible) */}
-      <div className="border-t border-white/[0.06] p-0 lg:px-2 translate-z-0">
+      <div className="border-t border-white/[0.06] lg:px-2 translate-z-0">
         {isDemo && (
-          <div className="grid transition-[grid-template-rows] duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] [grid-template-rows:1fr] lg:pointer-events-none lg:[grid-template-rows:0fr] lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:[grid-template-rows:1fr]">
+          <div className="mb-2 grid transition-[grid-template-rows] duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] [grid-template-rows:1fr] lg:pointer-events-none lg:[grid-template-rows:0fr] lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:[grid-template-rows:1fr]">
             <div className="flex min-h-0 items-center justify-between overflow-hidden rounded-lg border border-dashed border-edge px-3 py-2 text-[11px] text-ink-faint lg:opacity-0 lg:transition-opacity lg:duration-[250ms] lg:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100">
               <span className="flex items-center gap-1.5">
                 <span className="size-1.5 rounded-full bg-warning animate-pulse" aria-hidden />
@@ -261,55 +261,57 @@ export function Sidebar({
             </div>
           </div>
         )}
-        <button
-          type="button"
-          onClick={onTogglePin}
-          aria-pressed={pinned}
-          title={pinned ? "Unpin sidebar" : "Pin sidebar"}
-          aria-label={pinned ? "Unpin sidebar" : "Pin sidebar"}
-          className="flex items-center justify-center w-full rounded-none px-2 py-2 text-[13.5px] font-medium text-ink-faint transition-colors hover:bg-white/[0.04] hover:text-ink-soft cursor-pointer backface-hidden"
-        >
-          {pinned ? (
-            <PinOff className="size-4.5 shrink-0 text-primary" aria-hidden />
-          ) : (
-            <Pin className="size-4.5 shrink-0" aria-hidden />
-          )}
-          <span className="whitespace-nowrap opacity-100 transition-opacity duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:pointer-events-none lg:opacity-0 lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:opacity-100 ml-2">
-            {pinned ? "Unpin sidebar" : "Pin sidebar"}
-          </span>
-        </button>
-        <Link href="/app/profile" onClick={onClose} title="Profile" className="flex items-center justify-start gap-3 rounded-none px-2 py-2 w-full transition-colors hover:bg-white/[0.04] cursor-pointer backface-hidden">
-          <span className="shrink-0">
-            {loading || !profile ? (
-              <Skeleton className="size-9 rounded-full" />
+        <div className="flex flex-col gap-1">
+          <button
+            type="button"
+            onClick={onTogglePin}
+            aria-pressed={pinned}
+            title={pinned ? "Unpin sidebar" : "Pin sidebar"}
+            aria-label={pinned ? "Unpin sidebar" : "Pin sidebar"}
+            className="flex items-center justify-center rounded-none px-2 py-2 text-[13.5px] font-medium text-ink-faint transition-colors hover:bg-white/[0.04] hover:text-ink-soft cursor-pointer backface-hidden"
+          >
+            {pinned ? (
+              <PinOff className="size-4.5 shrink-0 text-primary" aria-hidden />
             ) : (
-              <Avatar src={profile.avatarUrl} name={profile.displayName} size="md" />
+              <Pin className="size-4.5 shrink-0" aria-hidden />
             )}
-          </span>
-          <div className="min-w-0 flex-1 lg:opacity-0 lg:transition-opacity lg:duration-[250ms] lg:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100">
-            <p className="truncate text-[13px] font-semibold text-ink">{profile?.displayName ?? "…"}</p>
-            <p className="flex items-center gap-1 text-[11px] text-ink-faint">
-              Lv {profile?.level ?? "…"}
-              <span aria-hidden>·</span>
-              {profile?.xp?.toLocaleString() ?? ""} XP
-            </p>
-          </div>
-          {profile?.plan === "premium" ? (
-            <Crown className="size-4 text-warning lg:hidden lg:group-data-[expanded=true]/side:block" aria-label="Premium" />
-          ) : (
-            <ChevronRight className="size-4 text-ink-faint lg:hidden lg:group-data-[expanded=true]/side:block" aria-hidden />
-          )}
-        </Link>
-        {profile && (
-          <div className="grid transition-[grid-template-rows] duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] [grid-template-rows:1fr] lg:pointer-events-none lg:[grid-template-rows:0fr] lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:[grid-template-rows:1fr]">
-            <div className="mt-1 min-h-0 overflow-hidden px-2 lg:opacity-0 lg:transition-opacity lg:duration-[250ms] lg:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100">
-              <Progress value={profile.xp % profile.xpToNextLevel} max={profile.xpToNextLevel} className="h-1" />
-              <p className="mt-1 text-[10px] text-ink-faint tabular">
-                {profile.xpToNextLevel - (profile.xp % profile.xpToNextLevel)} XP to level {profile.level + 1}
+            <span className="whitespace-nowrap opacity-100 transition-opacity duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:pointer-events-none lg:opacity-0 lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:opacity-100 ml-2">
+              {pinned ? "Unpin sidebar" : "Pin sidebar"}
+            </span>
+          </button>
+          <Link href="/app/profile" onClick={onClose} title="Profile" className="flex items-center justify-center gap-3 rounded-none px-2 py-2 transition-colors hover:bg-white/[0.04] cursor-pointer backface-hidden">
+            <span className="shrink-0">
+              {loading || !profile ? (
+                <Skeleton className="size-9 rounded-full" />
+              ) : (
+                <Avatar src={profile.avatarUrl} name={profile.displayName} size="md" />
+              )}
+            </span>
+            <div className="min-w-0 flex-1 lg:opacity-0 lg:transition-opacity lg:duration-[250ms] lg:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100">
+              <p className="truncate text-[13px] font-semibold text-ink">{profile?.displayName ?? "…"}</p>
+              <p className="flex items-center gap-1 text-[11px] text-ink-faint">
+                Lv {profile?.level ?? "…"}
+                <span aria-hidden>·</span>
+                {profile?.xp?.toLocaleString() ?? ""} XP
               </p>
             </div>
-          </div>
-        )}
+            {profile?.plan === "premium" ? (
+              <Crown className="size-4 text-warning lg:hidden lg:group-data-[expanded=true]/side:block" aria-label="Premium" />
+            ) : (
+              <ChevronRight className="size-4 text-ink-faint lg:hidden lg:group-data-[expanded=true]/side:block" aria-hidden />
+            )}
+          </Link>
+          {profile && (
+            <div className="grid transition-[grid-template-rows] duration-[250ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] [grid-template-rows:1fr] lg:pointer-events-none lg:[grid-template-rows:0fr] lg:group-data-[expanded=true]/side:pointer-events-auto lg:group-data-[expanded=true]/side:[grid-template-rows:1fr]">
+              <div className="mt-1 min-h-0 overflow-hidden px-2 lg:opacity-0 lg:transition-opacity lg:duration-[250ms] lg:ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:group-data-[expanded=true]/side:opacity-100">
+                <Progress value={profile.xp % profile.xpToNextLevel} max={profile.xpToNextLevel} className="h-1" />
+                <p className="mt-1 text-[10px] text-ink-faint tabular">
+                  {profile.xpToNextLevel - (profile.xp % profile.xpToNextLevel)} XP to level {profile.level + 1}
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
